@@ -4,6 +4,7 @@ use Illuminate\Support\Facades\Route;
 use App\Http\Controllers\HomeController;
 use App\Http\Controllers\EventController;
 use App\Http\Controllers\Admin\DashboardController;
+use App\Http\Controllers\PartnerController;
 use App\Http\Controllers\Admin\EventController as EventAdminController;
 
 
@@ -22,3 +23,12 @@ Route::group(['prefix' => 'admin', 'as' => 'admin.'], function () {
     Route::get('/transactions', [DashboardController::class,'indexTransaction'])->name('transactions.index');
     // dan seterusnya...
 });
+
+// Route untuk menampilkan halaman list
+Route::get('/admin/partners', [PartnerController::class, 'index'])->name('partners.index');
+
+// Route untuk menampilkan form tambah (harus di atas route dengan parameter jika ada)
+Route::get('/admin/partners/create', [PartnerController::class, 'create'])->name('partners.create');
+
+// Route untuk memproses simpan data
+Route::post('/admin/partners/store', [PartnerController::class, 'store'])->name('partners.store');
