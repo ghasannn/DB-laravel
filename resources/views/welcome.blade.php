@@ -2,18 +2,19 @@
 
 @section('content')
 
-<!-- Hero Section -->
+<!-- ============================================================ -->
+<!-- Hero Section                                                  -->
+<!-- ============================================================ -->
 <section class="max-w-7xl mx-auto px-6 py-20 flex flex-col md:flex-row items-center gap-12">
     <div class="flex-1 space-y-8">
-        <span
-            class="inline-block px-4 py-1.5 bg-indigo-100 text-indigo-700 rounded-full text-sm font-bold uppercase tracking-wider">#1
-            Event Platform</span>
+        <span class="inline-block px-4 py-1.5 bg-indigo-100 text-indigo-700 rounded-full text-sm font-bold uppercase tracking-wider">
+            #1 Event Platform
+        </span>
         <h1 class="text-5xl md:text-7xl font-extrabold leading-tight">
             Temukan & Pesan <span class="text-indigo-600">Tiket Event</span> Impianmu.
         </h1>
         <p class="text-lg text-slate-500 max-w-lg leading-relaxed">
-            Dari konser musik hingga workshop teknologi, semua ada di genggamanmu. Pesan aman & cepat dengan
-            Midtrans.
+            Dari konser musik hingga workshop teknologi, semua ada di genggamanmu. Pesan aman & cepat dengan Midtrans.
         </p>
         <div class="flex gap-4">
             <a href="#events"
@@ -27,21 +28,15 @@
         </div>
     </div>
     <div class="flex-1 relative">
-        <div
-            class="absolute -top-10 -left-10 w-64 h-64 bg-indigo-400 rounded-full mix-blend-multiply filter blur-3xl opacity-20 animate-blob">
-        </div>
-        <div
-            class="absolute -bottom-10 -right-10 w-64 h-64 bg-purple-400 rounded-full mix-blend-multiply filter blur-3xl opacity-20 animate-blob animation-delay-2000">
-        </div>
+        <div class="absolute -top-10 -left-10 w-64 h-64 bg-indigo-400 rounded-full mix-blend-multiply filter blur-3xl opacity-20 animate-blob"></div>
+        <div class="absolute -bottom-10 -right-10 w-64 h-64 bg-purple-400 rounded-full mix-blend-multiply filter blur-3xl opacity-20 animate-blob animation-delay-2000"></div>
         <img src="assets/concert.png" alt="Concert"
             class="rounded-[2rem] shadow-2xl relative z-10 w-full object-cover aspect-[4/5] object-center">
-
         <div class="absolute -bottom-6 -left-6 glass p-6 rounded-2xl shadow-xl z-20 border border-white">
             <div class="flex items-center gap-4">
                 <div class="w-12 h-12 bg-green-100 rounded-full flex items-center justify-center text-green-600">
                     <svg class="w-6 h-6" fill="none" stroke="currentColor" viewBox="0 0 24 24">
-                        <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M5 13l4 4L19 7">
-                        </path>
+                        <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M5 13l4 4L19 7"/>
                     </svg>
                 </div>
                 <div>
@@ -53,41 +48,52 @@
     </div>
 </section>
 
-<!-- Blok Navigasi Filter Kategori -->
-<div class="mb-8 flex flex-wrap gap-4 justify-center">
-    <!-- Tombol "Semua Kategori" dengan pengecekan status aktif -->
-    <a href="{{ url('/') }}"
-        class="px-4 py-2 rounded transition {{ !request('category') ? 'bg-indigo-600 text-white shadow-md' : 'bg-gray-200 text-black hover:bg-gray-300' }}">
-        Semua Kategori
-    </a>
 
-    <!-- Melakukan iterasi nama Tab Kategori dinamis -->
-    @foreach($categories as $cat)
-    <a href="{{ request()->fullUrlWithQuery(['category' => $cat->slug]) }}"
-        class="px-4 py-2 rounded shadow-sm transition {{ request('category') == $cat->slug ? 'bg-indigo-600 text-white shadow-md' : 'bg-indigo-100 text-indigo-700 hover:bg-indigo-200' }}">
-        {{ $cat->name }}
-    </a>
-    @endforeach
-</div>
+<!-- ============================================================ -->
+<!-- Section Kategori                                              -->
+<!-- ============================================================ -->
+<section class="max-w-7xl mx-auto px-6 py-12">
+    <div class="text-center mb-10">
+        <h2 class="text-3xl font-extrabold mb-2">Jelajahi Berdasarkan Kategori</h2>
+        <p class="text-slate-500">Temukan event sesuai minat dan passionmu.</p>
+    </div>
 
-<!-- Events Grid -->
-<section id="events" class="max-w-7xl mx-auto px-6 py-20">
+    <div class="flex flex-wrap gap-3 justify-center">
+        <!-- Tombol Semua Kategori -->
+        <a href="{{ url('/') }}"
+            class="px-6 py-3 rounded-2xl font-bold text-sm transition shadow-sm
+                {{ !request('category') ? 'bg-indigo-600 text-white shadow-indigo-200 shadow-lg' : 'bg-white border border-slate-200 text-slate-600 hover:border-indigo-400 hover:text-indigo-600' }}">
+            🎉 Semua
+        </a>
+
+        <!-- Iterasi kategori dinamis dari database -->
+        @foreach($categories as $cat)
+        <a href="{{ request()->fullUrlWithQuery(['category' => $cat->slug]) }}"
+            class="px-6 py-3 rounded-2xl font-bold text-sm transition shadow-sm
+                {{ request('category') == $cat->slug ? 'bg-indigo-600 text-white shadow-indigo-200 shadow-lg' : 'bg-white border border-slate-200 text-slate-600 hover:border-indigo-400 hover:text-indigo-600' }}">
+            {{ $cat->name }}
+        </a>
+        @endforeach
+    </div>
+</section>
+
+
+<!-- ============================================================ -->
+<!-- Events Grid                                                   -->
+<!-- ============================================================ -->
+<section id="events" class="max-w-7xl mx-auto px-6 py-12">
     <div class="flex justify-between items-end mb-12">
         <div>
             <h2 class="text-3xl font-extrabold mb-2">Event Terdekat</h2>
-            <p class="text-slate-500 font-medium">Jangan sampai ketinggalan acara seru minggu ini!</p>
-        </div>
-        <div class="flex gap-2">
-            <button class="p-3 border rounded-xl hover:bg-white hover:shadow-md transition">Semua Kategori</button>
+            <p class="text-slate-500 font-medium">Jangan sampai ketinggalan acara seru!</p>
         </div>
     </div>
 
-    <!-- Zona Menampilkan Grid List Event -->
     <div class="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-8">
         @forelse($events as $event)
         <div class="group bg-white rounded-3xl border border-slate-100 shadow-sm hover:shadow-2xl transition-all duration-300 overflow-hidden">
 
-            {{-- Bagian Gambar --}}
+            {{-- Gambar --}}
             <div class="relative overflow-hidden aspect-[3/4]">
                 @if($event->image)
                 <img src="{{ asset('storage/' . $event->image) }}" alt="{{ $event->title }}"
@@ -97,26 +103,24 @@
                     class="w-full h-full object-cover">
                 @endif
 
-                {{-- Kategori --}}
+                {{-- Badge Kategori --}}
                 <div class="absolute top-4 left-4 px-3 py-1 bg-white/90 backdrop-blur rounded-lg text-xs font-bold uppercase text-indigo-600">
                     {{ $event->category->name ?? 'Uncategorized' }}
                 </div>
             </div>
 
-            {{-- Detail Konten --}}
+            {{-- Detail --}}
             <div class="p-6">
                 <h3 class="text-xl font-bold mb-2 group-hover:text-indigo-600 transition line-clamp-2">
                     {{ $event->title }}
                 </h3>
-
                 <div class="flex items-center gap-2 text-slate-500 text-sm mb-4">
                     <svg class="w-4 h-4" fill="none" stroke="currentColor" viewBox="0 0 24 24">
-                        <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M12 8v4l3 3m6-3a9 9 0 11-18 0 9 9 0 0118 0z"></path>
+                        <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2"
+                            d="M12 8v4l3 3m6-3a9 9 0 11-18 0 9 9 0 0118 0z"/>
                     </svg>
-                    {{-- Menggunakan Carbon bawaan model (Pastikan 'date' sudah masuk $casts di Model) --}}
                     <span>{{ $event->date->format('d M Y, H:i') }} WIB</span>
                 </div>
-
                 <div class="flex justify-between items-center pt-4 border-t">
                     <div class="flex flex-col">
                         <span class="text-xs text-slate-400 uppercase font-semibold">Mulai dari</span>
@@ -124,8 +128,6 @@
                             {{ $event->price == 0 ? 'Gratis' : 'Rp ' . number_format($event->price, 0, ',', '.') }}
                         </span>
                     </div>
-
-                    {{-- Link Dinamis --}}
                     <a href="{{ route('events.show', $event->slug) }}"
                         class="px-5 py-2 bg-indigo-50 text-indigo-600 rounded-xl font-bold hover:bg-indigo-600 hover:text-white transition">
                         Detail
@@ -133,15 +135,49 @@
                 </div>
             </div>
         </div>
+
         @empty
-        <!-- Tampilan jika event kosong -->
         <div class="col-span-full text-center py-12">
-            <p class="text-slate-500">Belum ada event tersedia saat ini.</p>
+            <p class="text-slate-500 text-lg font-medium">Belum ada event tersedia saat ini.</p>
         </div>
         @endforelse
     </div>
+</section>
+
+
+<!-- ============================================================ -->
+<!-- Section Partner                                               -->
+<!-- ============================================================ -->
+@if($partners->count() > 0)
+<section class="max-w-7xl mx-auto px-6 py-20">
+
+    {{-- Divider --}}
+    <div class="border-t border-slate-100 mb-16"></div>
+
+    <div class="text-center mb-12">
+        <p class="text-xs font-black uppercase tracking-widest text-slate-400 mb-3">Didukung Oleh</p>
+        <h2 class="text-3xl font-extrabold text-slate-800">Mitra & Partner Kami</h2>
+        <p class="text-slate-500 mt-2">Bersama partner terpercaya untuk pengalaman event terbaik.</p>
+    </div>
+
+    {{-- Grid Logo Partner --}}
+    <div class="grid grid-cols-2 sm:grid-cols-3 md:grid-cols-4 lg:grid-cols-5 gap-6">
+        @foreach($partners as $partner)
+        <div class="group flex flex-col items-center justify-center bg-white border border-slate-100 rounded-2xl p-6 shadow-sm hover:shadow-md hover:border-indigo-200 transition-all duration-300">
+            <img
+                src="{{ $partner->logo_url }}"
+                alt="{{ $partner->name }}"
+                class="h-12 w-full object-contain grayscale group-hover:grayscale-0 transition duration-300"
+                onerror="this.src='https://placehold.co/120x48?text={{ urlencode($partner->name) }}'">
+            <p class="text-xs text-slate-400 font-bold mt-3 text-center group-hover:text-indigo-600 transition">
+                {{ $partner->name }}
+            </p>
+        </div>
+        @endforeach
+    </div>
 
 </section>
+@endif
 
 
 @endsection
